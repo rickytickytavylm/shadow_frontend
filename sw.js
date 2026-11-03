@@ -3,7 +3,7 @@
    - навигации (HTML) — network-first, чтобы не показывать устаревшие страницы;
    - остальные same-origin GET — stale-while-revalidate;
    - офлайн-фолбэк на закэшированную главную. */
-const CACHE = "shadow-pwa-v17";
+const CACHE = "shadow-pwa-v18";
 const CORE = [
   "./",
   "./index.html",

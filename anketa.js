@@ -35,6 +35,59 @@
   const state = { schema: null, ctx: null, cat: null, format: "solo", answers: {}, consents: {}, status: "none", saveTimer: null, dirty: false };
   const draftKey = () => `shadow_anketa_${appId}_${state.cat}`;
 
+  // На iPhone цифровая клавиатура без двоеточия: 0258 → 02:58.
+  function formatTimeDigits(raw) {
+    const digits = String(raw || "").replace(/\D/g, "").slice(0, 4);
+    if (digits.length <= 2) return digits;
+    if (digits.length === 3) return `${digits.slice(0, 1)}:${digits.slice(1)}`;
+    return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+  }
+  function normalizeTimeValue(raw) {
+    const s = String(raw ?? "").trim();
+    if (!s) return "";
+    const complete = s.match(/^(\d{1,2}):(\d{2})$/);
+    if (complete) {
+      if (Number(complete[2]) > 59) return s;
+      return `${complete[1].padStart(2, "0")}:${complete[2]}`;
+    }
+    const digits = s.replace(/\D/g, "");
+    if (digits.length === 3 || digits.length === 4) {
+      const padded = digits.padStart(4, "0");
+      const mm = padded.slice(0, 2);
+      const ss = padded.slice(2);
+      if (Number(ss) > 59) return s;
+      return `${mm}:${ss}`;
+    }
+    return s;
+  }
+  function maskTimeInput(inp) {
+    const old = inp.value;
+    const caret = inp.selectionStart ?? old.length;
+    const digitsBefore = old.slice(0, caret).replace(/\D/g, "").length;
+    const formatted = formatTimeDigits(old);
+    if (formatted === old) return;
+    inp.value = formatted;
+    let pos = formatted.length;
+    let seen = 0;
+    for (let i = 0; i < formatted.length; i++) {
+      if (/\d/.test(formatted[i])) {
+        seen += 1;
+        if (seen === digitsBefore) { pos = i + 1; break; }
+      }
+    }
+    try { inp.setSelectionRange(pos, pos); } catch {}
+  }
+  function normalizeTimeAnswers() {
+    if (!state.schema) return;
+    for (const s of state.schema.sections) {
+      for (const q of s.questions) {
+        if (q.type === "time" && state.answers[q.id] != null) {
+          state.answers[q.id] = normalizeTimeValue(state.answers[q.id]);
+        }
+      }
+    }
+  }
+
   function showError(msg) {
     el.loading.hidden = true;
     el.error.hidden = false;
@@ -239,8 +292,11 @@
       return `${wrapStart}<div class="q-group"><span class="q-label">${esc(q.label)}${req}</span>${hint}<div class="q-list">${inputs || `<p class="q-hint">Сначала укажите количество выше.</p>`}</div></div>${wrapEnd}`;
     }
     const type = q.type === "number" ? "number" : (q.type === "url" ? "url" : "text");
-    const extra = q.type === "number" ? `min="${q.min ?? 0}" max="${q.max ?? 99}" step="1" inputmode="numeric"` : (q.type === "time" ? `inputmode="numeric" pattern="[0-9]{1,2}:[0-9]{2}"` : "");
-    return `${wrapStart}<label><span>${esc(q.label)}${req}</span>${hint}<div class="field-wrap"><input type="${type}" name="${esc(q.id)}" ${extra} placeholder="${esc(q.placeholder || " ")}" value="${esc(v ?? "")}">${clearBtn(q.id)}</div></label>${wrapEnd}`;
+    const extra = q.type === "number"
+      ? `min="${q.min ?? 0}" max="${q.max ?? 99}" step="1" inputmode="numeric"`
+      : (q.type === "time" ? `inputmode="numeric" maxlength="5" autocomplete="off" enterkeyhint="done" class="anketa-time" data-time="1"` : "");
+    const shown = q.type === "time" ? (normalizeTimeValue(v) || v || "") : (v ?? "");
+    return `${wrapStart}<label><span>${esc(q.label)}${req}</span>${hint}<div class="field-wrap"><input type="${type}" name="${esc(q.id)}" ${extra} placeholder="${esc(q.placeholder || " ")}" value="${esc(shown)}">${clearBtn(q.id)}</div></label>${wrapEnd}`;
   }
 
   function renderSections() {
@@ -304,6 +360,9 @@
       if (inp.dataset.bound) return;
       inp.dataset.bound = "1";
       const handler = () => {
+        if (inp.dataset.time) {
+          maskTimeInput(inp);
+        }
         if (inp.dataset.list) {
           const arr = Array.isArray(state.answers[inp.dataset.list]) ? [...state.answers[inp.dataset.list]] : [];
           arr[Number(inp.dataset.idx)] = inp.value;
@@ -325,6 +384,15 @@
       };
       inp.addEventListener("input", handler);
       inp.addEventListener("change", handler);
+      if (inp.dataset.time) {
+        inp.addEventListener("blur", () => {
+          const next = normalizeTimeValue(inp.value);
+          if (next && next !== inp.value) {
+            inp.value = next;
+            inp.dispatchEvent(new Event("input"));
+          }
+        });
+      }
     });
     el.sections.querySelectorAll(".field-clear").forEach((btn) => {
       if (btn.dataset.bound) return;
@@ -351,6 +419,7 @@
   async function flushSave() {
     clearTimeout(state.saveTimer);
     if (!state.dirty || !state.cat) return;
+    normalizeTimeAnswers();
     state.dirty = false;
     try {
       const r = await api(`/api/forms/${encodeURIComponent(appId)}/${encodeURIComponent(state.cat)}/draft`, {
@@ -375,6 +444,7 @@
     el.submit.disabled = true;
     const old = el.submit.textContent;
     el.submit.textContent = "Отправляем…";
+    normalizeTimeAnswers();
     try {
       const r = await api(`/api/forms/${encodeURIComponent(appId)}/${encodeURIComponent(state.cat)}/submit`, {
         method: "POST", body: JSON.stringify({ answers: state.answers, consents: state.consents }),
