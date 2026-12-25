@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="716" height="192" viewBox="45 -5 716 192" fill="#fff">
+<title>ТЕНЬ</title>
+<defs>
+<radialGradient id="halo"><stop stop-color="#fff"/><stop offset=".18" stop-color="#ffdfb4" stop-opacity=".85"/><stop offset=".46" stop-color="#ff9957" stop-opacity=".34"/><stop offset="1" stop-color="#ff782d" stop-opacity="0"/></radialGradient>
+<radialGradient id="ray"><stop stop-color="white"/><stop offset=".24" stop-color="#fff4dd"/><stop offset=".65" stop-color="#ffb170" stop-opacity=".6"/><stop offset="1" stop-color="#ff8d48" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(401 90)">
+<ellipse rx="67" ry="86" fill="url(#halo)"/>
+<ellipse rx="11" ry="97" fill="url(#halo)"/>
+<ellipse rx="3" ry="95" fill="url(#ray)"/>
+<ellipse rx="25" ry="30" fill="url(#ray)"/>
+<ellipse rx="35" ry="5" fill="url(#ray)"/>
+<path d="M0 -39Q1 -2 14 0Q1 2 0 39Q-1 2 -14 0Q-1 -2 0 -39"/>
+</g>
+<path d="M45 24.5H158.5V33.5H45ZM96.6 50.6H106.4V158H96.6Z"/>
+<path d="M229.3 24.5H322V33.5H229.3ZM229.3 86.8H317.5V96.5H229.3ZM229.3 149H322V158H229.3Z"/>
+<path d="M485.4 24.5H494.7V158H485.4ZM509 86.8H563.7V96.5H509ZM577.5 24.5H587V158H577.5Z"/>
+<path d="M662.4 24.5H671.7V149H724.5C739.5 149 752 137.4 752 122.6S739.5 96.5 724.5 96.5H687.8V86.8H724.5C745 86.8 761 102.9 761 122.6S744.8 158 724.5 158H662.4Z"/>
+</svg>

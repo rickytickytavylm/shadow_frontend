@@ -412,17 +412,21 @@ img {
   text-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
 }
 
-.hero h1.hero-title-brand {
-  font-size: clamp(38px, 6.2vw, 82px);
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-  overflow-wrap: break-word;
+.hero h1.hero-title-logo {
+  margin: 14px 0 0;
+  width: min(620px, 100%);
+  line-height: 0;
+  font-size: 0;
+  letter-spacing: 0;
+  text-shadow: none;
 }
 
-.hero-title-sep {
-  font-weight: 300;
-  opacity: 0.5;
-  margin: 0 0.06em;
+.hero-title-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.42));
 }
 
 .hero-lead {
@@ -5647,9 +5651,9 @@ body.ai-open .ai-panel {
     font-size: clamp(56px, 23vw, 100px);
   }
 
-  .hero h1.hero-title-brand {
-    font-size: clamp(28px, 7.6vw, 44px);
-    margin-top: 18px;
+  .hero h1.hero-title-logo {
+    width: min(292px, 86vw);
+    margin-top: 16px;
   }
 
   .section h2 {
