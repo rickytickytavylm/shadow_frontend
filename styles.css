@@ -4514,7 +4514,7 @@ body.inner-page .header-actions .btn-dark:hover {
   }
 
   .hero-media img {
-    object-position: center top;
+    object-position: center 22%;
   }
 
   .hero-vignette {
