@@ -427,6 +427,14 @@ document.addEventListener('click', (event) => {
     if (now < Date.UTC(2027, 1, 1, 9, 0, 0)) return { amount: 2000, badge: "Видеоотбор · 8–31 января" };
     return { amount: 2500, badge: "Видеоотбор · 1–28 февраля" };
   }
+  function battleFeeNow() {
+    const now = stamp(mskParts());
+    return now <= Date.UTC(2027, 1, 28, 23, 59, 59) ? 4500 : 5000;
+  }
+  function battleOnlySelected() {
+    const checked = [...document.querySelectorAll(".format-cb:checked")];
+    return checked.length === 1 && checked[0].value === "battle";
+  }
   function pad(n) { return String(n).padStart(2, "0"); }
   function tick() {
     const now = stamp(mskParts());
@@ -443,7 +451,9 @@ document.addEventListener('click', (event) => {
         countdownEl.textContent = `${days} дн. ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
       }
     }
-    const fee = feeNow();
+    const fee = battleOnlySelected()
+      ? { amount: battleFeeNow(), badge: "Батлы · взнос" }
+      : feeNow();
     if (priceNow) priceNow.textContent = fee.amount.toLocaleString("ru-RU") + " ₽";
     if (priceBadge) priceBadge.textContent = fee.badge;
   }

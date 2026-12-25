@@ -47,7 +47,7 @@
   const FORMAT_LABELS = {
     solo: "Pole Exotic · Соло", duet: "Pole Exotic · Дуэт", team: "Pole Exotic · Команда",
     battle: "Pole Exotic · Батл", shadow: "Pole Exotic · Тень",
-    "pole-art": "Pole Art", "frame-solo": "Frame Up · Соло", "frame-duet": "Frame Up · Дуэт",
+    "pole-art": "Pole Art", "pole-art-duet": "Pole Art · Дуэт", "frame-solo": "Frame Up · Соло", "frame-duet": "Frame Up · Дуэт",
     "frame-team": "Frame Up · Команда", "heels-solo": "High Heels · Соло",
     "heels-duet": "High Heels · Дуэт", "heels-team": "High Heels · Команда",
   };
@@ -148,12 +148,23 @@
     const selected = getSelectedFormats();
     return selected.length === 1 && selected[0].dataset.format === "battle";
   }
+  function battleFeeNow() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Moscow",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).formatToParts(new Date());
+    const get = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
+    const now = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
+    return now <= Date.UTC(2027, 1, 28, 23, 59, 59) ? 4500 : 5000;
+  }
   function updatePayNote() {
     const note = document.getElementById("pay-now-note");
     if (!note) return;
     if (battleOnlySelected()) {
-      note.textContent = "Сейчас оплачивается взнос за батлы — 9 000 ₽. Видеоотбор не нужен.";
-      document.querySelectorAll("[data-price-now]").forEach((el) => { el.textContent = "9 000 ₽"; });
+      const amount = battleFeeNow();
+      note.textContent = `Сейчас оплачивается взнос за батлы — ${amount.toLocaleString("ru-RU")} ₽. Видеоотбор не нужен.`;
+      document.querySelectorAll("[data-price-now]").forEach((el) => { el.textContent = `${amount.toLocaleString("ru-RU")} ₽`; });
       document.querySelectorAll("[data-price-badge]").forEach((el) => { el.textContent = "Батлы · взнос"; });
     } else {
       note.textContent = "Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора.";
@@ -169,7 +180,7 @@
   function compositionLineOf(it) {
     const fmt = it.dataset.format;
     if (fmt === "solo" || fmt === "battle" || fmt === "pole-art" || fmt === "frame-solo" || fmt === "heels-solo") return "solo";
-    if (fmt === "duet" || fmt === "frame-duet" || fmt === "heels-duet") return "duet";
+    if (fmt === "duet" || fmt === "pole-art-duet" || fmt === "frame-duet" || fmt === "heels-duet") return "duet";
     if (fmt === "team" || fmt === "frame-team" || fmt === "heels-team") return "team";
     if (fmt === "shadow") {
       const st = radioVal(it, "shadowType");
@@ -395,7 +406,7 @@
         }
       } else if (LEVEL_RADIO[fmt]) {
         const chosen = cats.find((c) => {
-          if (fmt === "pole-art") return c.startsWith("pole-art-");
+          if (fmt === "pole-art") return ["pole-art-beginner", "pole-art-semi", "pole-art-pro"].includes(c);
           if (fmt === "frame-solo") return ["frame-beginner", "frame-pro", "frame-star"].includes(c);
           if (fmt === "heels-solo") return ["heels-beginner", "heels-pro", "heels-star"].includes(c);
           if (fmt === "frame-duet") return c.startsWith("frame-duet-");

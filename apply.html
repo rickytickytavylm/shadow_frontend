@@ -230,9 +230,18 @@
                   <span class="format-sub-label">Уровень</span>
                   <div class="level-options">
                     <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-beginner"><span class="level-name">Начинающие</span><span class="level-hint">стаж до 5 лет, педагоги не допускаются</span></label>
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-semi"><span class="level-name">Полупрофессионалы</span></label>
                     <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-pro"><span class="level-name">Профессионалы</span><span class="level-hint">педагоги и стаж от 5 лет</span></label>
                   </div>
                 </div>
+              </div>
+
+              <div class="format-item" data-format="pole-art-duet" data-direction="pole-art" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="pole-art-duet">
+                  <span class="format-name">Pole Art · Дуэт</span>
+                  <span class="format-desc">16+ · без обуви</span>
+                </label>
               </div>
 
               <div class="format-item" data-format="frame-solo" data-direction="frame" hidden>
@@ -387,7 +396,7 @@
         <aside class="apply-aside">
           <div class="apply-info-card">
             <h2>После отбора</h2>
-            <p>На регистрации видно, что оплачивается сейчас и какой взнос будет позже. Для батлов сразу оплачивается взнос 9 000 ₽.</p>
+            <p>На регистрации видно, что оплачивается сейчас и какой взнос будет позже. Для батлов видеоотбора нет: сразу оплачивается взнос 4 500 ₽ до 28 февраля или 5 000 ₽ до 25 апреля.</p>
           </div>
 
           <div class="price-plaque price-plaque--desktop">
@@ -510,8 +519,8 @@
   </nav>
 
   <script src="config.js?v=20260914e"></script>
-  <script src="script.js?v=20261225a"></script>
-  <script src="apply.js?v=20261225c"></script>
+  <script src="script.js?v=20261225h"></script>
+  <script src="apply.js?v=20261225h"></script>
   <script>
     if (location.hash === "#packages" || /(?:^|[?&])fee=/.test(location.search)) {
       location.replace("pay.html" + location.search + location.hash);
