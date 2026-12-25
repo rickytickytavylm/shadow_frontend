@@ -74,9 +74,9 @@
               <div class="fee-app-name">${esc(q.fullName)}</div>
               <div class="fee-app-cats">${cats}</div>
             </div>
-            <span class="fee-badge">Сумма не объявлена</span>
+            <span class="fee-badge">Взнос будет объявлен</span>
           </div>
-          <p class="fee-later-note">${esc(q.feeUnknownNote || "Взнос по этой категории ещё не объявлен.")}</p>
+          <p class="fee-later-note">${esc(q.feeUnknownNote || "Взнос за участие будет объявлен дополнительно.")}</p>
         </article>`;
     }
     const linesHtml = q.lines.map((l) => `

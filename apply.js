@@ -152,11 +152,11 @@
     const note = document.getElementById("pay-now-note");
     if (!note) return;
     if (battleOnlySelected()) {
-      note.textContent = "Сейчас оплачивается взнос за батлы — 9 000 ₽. Видеоотбор не нужен. Сумма одной оплаты будет уточнена организаторами.";
+      note.textContent = "Сейчас оплачивается взнос за батлы — 9 000 ₽. Видеоотбор не нужен.";
       document.querySelectorAll("[data-price-now]").forEach((el) => { el.textContent = "9 000 ₽"; });
       document.querySelectorAll("[data-price-badge]").forEach((el) => { el.textContent = "Батлы · взнос"; });
     } else {
-      note.textContent = "Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора. Для «Звёзд» сумма одной оплаты ещё не объявлена.";
+      note.textContent = "Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора.";
     }
   }
   document.getElementById("direction-list")?.addEventListener("change", syncDirections);
