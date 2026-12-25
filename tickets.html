@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Купить зрительский билет на чемпионат по пилону «ТЕНЬ». 28 ноября 2026, Москва, театр «Золотое кольцо». 2000 ₽, оплата онлайн.">
-  <meta name="keywords" content="билеты pole dance, билеты чемпионат по пилону, pole dance шоу Москва, билеты танцевальный чемпионат">
+  <meta name="description" content="Зрительские билеты на танцевальный чемпионат «ТЕНЬ». 15–16 мая 2027, Москва. Продажа с 7 января. 2 500 ₽ за день, 4 500 ₽ за оба дня.">
+  <meta name="keywords" content="билеты чемпионат ТЕНЬ, зрительский билет, Москва 2027">
   <meta name="theme-color" content="#0a0a0b">
-  <title>Билеты на чемпионат по пилону «ТЕНЬ» 2026 — Москва</title>
+  <title>Билеты на чемпионат «ТЕНЬ» 2027 — Москва</title>
   <link rel="canonical" href="https://чемпионат-тень.рф/tickets.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -19,11 +19,11 @@
   <meta name="apple-mobile-web-app-title" content="ТЕНЬ">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Чемпионат по пилону «ТЕНЬ»">
-  <meta property="og:title" content="Билеты на чемпионат по пилону «ТЕНЬ» 2026">
-  <meta property="og:description" content="Зрительский билет: 2000 ₽. 28 ноября 2026, театр «Золотое кольцо».">
+  <meta property="og:site_name" content="Танцевальный чемпионат «ТЕНЬ»">
+  <meta property="og:title" content="Билеты на чемпионат «ТЕНЬ» 2027">
+  <meta property="og:description" content="Зрительский билет: 2 500 ₽ за день, 4 500 ₽ за оба дня. 15–16 мая 2027.">
   <meta property="og:url" content="https://чемпионат-тень.рф/tickets.html">
-  <meta property="og:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero.jpg">
+  <meta property="og:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero-2027.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +62,8 @@
       <section class="inner-hero">
         <span class="section-kicker">Билеты</span>
         <h1>Билеты на чемпионат «ТЕНЬ»</h1>
-        <p class="page-lead">Зрительский билет на 28 ноября 2026, театр «Золотое кольцо». Отдельного электронного билета не будет: на входе достаточно назвать имя, фамилию и телефон, указанные при покупке.</p>
+        <p class="page-lead">Продажа откроется 7 января 2027. Билет на один день — 2 500 ₽, на оба дня — 4 500 ₽. 15–16 мая 2027, театр «Золотое кольцо». Отдельного электронного билета не будет: на входе достаточно назвать имя, фамилию и телефон.</p>
+        <p class="page-lead" id="apply-countdown">До начала продаж: <b data-countdown>—</b></p>
       </section>
 
       <div class="apply-layout">
@@ -82,6 +83,13 @@
               <input type="email" name="email" placeholder="name@example.com" required autocomplete="email">
             </label>
 
+            <div class="form-section-title" style="margin-top:28px;">День посещения</div>
+            <div class="radio-row">
+              <label class="radio-opt"><input type="radio" name="visitDay" value="15" checked> 15 мая · 2 500 ₽</label>
+              <label class="radio-opt"><input type="radio" name="visitDay" value="16"> 16 мая · 2 500 ₽</label>
+              <label class="radio-opt"><input type="radio" name="visitDay" value="both"> Оба дня · 4 500 ₽</label>
+            </div>
+
             <div class="form-section-title" style="margin-top:28px;">Количество билетов</div>
             <div class="qty-row">
               <button type="button" class="qty-btn" id="qty-minus" aria-label="Меньше">
@@ -92,8 +100,8 @@
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
               </button>
               <div class="qty-price">
-                <span class="qty-price-now" id="ticket-total">2 000 ₽</span>
-                <span class="qty-price-note" id="ticket-unit-note">2 000 ₽ за билет</span>
+                <span class="qty-price-now" id="ticket-total">2 500 ₽</span>
+                <span class="qty-price-note" id="ticket-unit-note">2 500 ₽ за билет</span>
               </div>
             </div>
             <p class="form-section-hint">Гости проходят вместе с вами по вашим данным — отдельные ФИО на каждый билет не нужны.</p>
@@ -117,7 +125,7 @@
 
             <p class="form-mail-note">После оплаты на почту придёт письмо со списком гостей. Если его нет — проверьте папку «Спам».</p>
             <p class="pay-vpn-note">* ЮKassa не работает с VPN. Если VPN включён — отключите его.</p>
-            <button class="btn btn-dark" type="submit" id="ticket-submit">Перейти к оплате · 2 000 ₽</button>
+            <button class="btn btn-dark" type="submit" id="ticket-submit">Перейти к оплате · 2 500 ₽</button>
             <p class="form-hint-under-btn">Перед оплатой покажем детали заказа. Оплата — через ЮKassa.</p>
             <p class="form-status" id="ticket-status" role="status" aria-live="polite" hidden></p>
           </form>
@@ -126,7 +134,7 @@
         <aside class="apply-aside">
           <div class="apply-info-card">
             <h2>Дата и площадка</h2>
-            <p>28 ноября 2026 · Москва<br>Театр «Золотое кольцо», ул. Тимирязевская, 17.</p>
+            <p>15–16 мая 2027 · Москва<br>Театр «Золотое кольцо», ул. Тимирязевская, 17.</p>
             <p style="margin-top:14px;"><a href="https://yandex.ru/maps/?text=Москва,+ул.+Тимирязевская,+17" target="_blank" rel="noopener noreferrer">Открыть на карте</a></p>
           </div>
           <div class="apply-info-card">
@@ -146,7 +154,7 @@
           <div class="footer-grid">
             <div class="footer-brand">
               <span class="footer-logo">ЧЕМПИОНАТ <span class="footer-logo-sep">|</span> ТЕНЬ</span>
-              <p>Танцевальный чемпионат по пилону</p>
+              <p>Танцевальный чемпионат</p>
               <div class="footer-socials">
                 <a href="https://telegram.me/teni_champ" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
               </div>
@@ -234,7 +242,7 @@
   </div>
 
   <script src="config.js?v=20260914e"></script>
-  <script src="script.js?v=20260914k"></script>
-  <script src="tickets.js?v=20260908b"></script>
+  <script src="script.js?v=20261225a"></script>
+  <script src="tickets.js?v=20261225a"></script>
 </body>
 </html>

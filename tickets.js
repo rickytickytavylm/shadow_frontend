@@ -3,7 +3,8 @@
 
   const API_BASE = (window.SHADOW_CONFIG && window.SHADOW_CONFIG.API_BASE) || "";
   const PENDING_KEY = "shadow_pending_ticket";
-  const TICKET_PRICE = 2000;
+  const TICKET_PRICE_DAY = 2500;
+  const TICKET_PRICE_BOTH = 4500;
   const TICKET_PROMOS = { KRISBRO: 1500, SEEYOUSOON: 0 };
   const MAX_QTY = 10;
 
@@ -38,10 +39,12 @@
 
   function quote() {
     const quantity = clampQty(qtyInput?.value);
+    const visitDay = form.querySelector('input[name="visitDay"]:checked')?.value || "15";
+    const base = visitDay === "both" ? TICKET_PRICE_BOTH : TICKET_PRICE_DAY;
     const unitPrice = appliedPromo && TICKET_PROMOS[appliedPromo] != null
       ? TICKET_PROMOS[appliedPromo]
-      : TICKET_PRICE;
-    return { quantity, unitPrice, amount: unitPrice * quantity, promoCode: appliedPromo };
+      : base;
+    return { quantity, visitDay, unitPrice, amount: unitPrice * quantity, promoCode: appliedPromo };
   }
 
   function refreshPrice() {
@@ -138,6 +141,7 @@
       phone: form.phone.value.trim(),
       email: form.email.value.trim(),
       quantity: q.quantity,
+      visitDay: q.visitDay,
       promoCode: q.promoCode,
       consent: form.privacy.checked && form.offer.checked,
     };
@@ -167,8 +171,9 @@
       <div><dt>Телефон</dt><dd>${esc(payload.phone)}</dd></div>
       <div><dt>Почта</dt><dd>${esc(payload.email)}</dd></div>
       <div><dt>Билетов</dt><dd>${q.quantity}</dd></div>
+      <div><dt>День</dt><dd>${esc(payload.visitDay === "both" ? "15 и 16 мая" : payload.visitDay + " мая")}</dd></div>
       <div><dt>Сумма</dt><dd>${esc(fmtRub(q.amount))}${q.promoCode ? ` · ${esc(q.promoCode)}` : ""}</dd></div>
-      <div><dt>Дата</dt><dd>28 ноября 2026 · театр «Золотое кольцо»</dd></div>
+      <div><dt>Дата</dt><dd>15–16 мая 2027 · театр «Золотое кольцо»</dd></div>
     `;
     modal.hidden = false;
     lockScroll();
@@ -281,6 +286,7 @@
     refreshPrice();
   });
   qtyInput?.addEventListener("change", refreshPrice);
+  form.querySelectorAll('input[name="visitDay"]').forEach((el) => el.addEventListener("change", refreshPrice));
 
   promoApplyBtn?.addEventListener("click", applyPromo);
   promoInput?.addEventListener("input", () => {

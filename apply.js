@@ -44,7 +44,13 @@
   updateStageNameUI();
 
   // ── Категории: формат → уточнение ──
-  const FORMAT_LABELS = { solo: "Соло", duet: "Дуэт", team: "Команда", battle: "Батл", shadow: "Тень" };
+  const FORMAT_LABELS = {
+    solo: "Pole Exotic · Соло", duet: "Pole Exotic · Дуэт", team: "Pole Exotic · Команда",
+    battle: "Pole Exotic · Батл", shadow: "Pole Exotic · Тень",
+    "pole-art": "Pole Art", "frame-solo": "Frame Up · Соло", "frame-duet": "Frame Up · Дуэт",
+    "frame-team": "Frame Up · Команда", "heels-solo": "High Heels · Соло",
+    "heels-duet": "High Heels · Дуэт", "heels-team": "High Heels · Команда",
+  };
   const SOLO_LEVEL_LABELS = {
     beginner: "Начинающие",
     amateur: "Любители",
@@ -52,8 +58,17 @@
     professional: "Профессионалы",
     star: "Звёзды",
   };
-  const BATTLE_LEVEL_LABELS = { amateur: "Любители", professional: "Профи" };
+  const BATTLE_LEVEL_LABELS = { amateur: "Начинающие", professional: "Профессионалы" };
   const SHADOW_TYPE_LABELS = { solo: "соло", duet: "дуэт", group: "команда" };
+  const LEVEL_RADIO = {
+    "pole-art": "poleArtLevel",
+    "frame-solo": "frameSoloLevel",
+    "frame-duet": "frameDuetLevel",
+    "frame-team": "frameTeamLevel",
+    "heels-solo": "heelsSoloLevel",
+    "heels-duet": "heelsDuetLevel",
+    "heels-team": "heelsTeamLevel",
+  };
 
   const formatItems = [...document.querySelectorAll(".format-item")];
   const summaryWrap = document.getElementById("cat-summary");
@@ -81,6 +96,9 @@
       } else if (fmt === "shadow") {
         const st = radioVal(it, "shadowType");
         chips.push("Тень" + (st ? " · " + SHADOW_TYPE_LABELS[st] : " · выберите состав"));
+      } else if (LEVEL_RADIO[fmt]) {
+        const lvl = radioVal(it, LEVEL_RADIO[fmt]);
+        chips.push(FORMAT_LABELS[fmt] + (lvl ? "" : " · выберите уровень"));
       } else {
         chips.push(FORMAT_LABELS[fmt]);
       }
@@ -107,9 +125,41 @@
     renderSummary();
   }
 
-  const CLOSED_FORMATS = new Set(["solo", "duet", "team", "shadow"]);
-  const CLOSED_MSG =
-    "Приём заявок на эту категорию закрыт. Сейчас открыт только батл — до 7 ноября включительно.";
+  const CLOSED_FORMATS = new Set();
+  const CLOSED_MSG = "Приём заявок на эту категорию закрыт.";
+
+  function selectedDirections() {
+    return [...document.querySelectorAll('input[name="direction"]:checked')].map((el) => el.value);
+  }
+  function syncDirections() {
+    const dirs = new Set(selectedDirections());
+    formatItems.forEach((it) => {
+      const show = dirs.has(it.dataset.direction);
+      it.hidden = !show;
+      if (!show) {
+        const cb = it.querySelector(".format-cb");
+        if (cb) cb.checked = false;
+      }
+    });
+    updateFormatUI();
+    updatePayNote();
+  }
+  function battleOnlySelected() {
+    const selected = getSelectedFormats();
+    return selected.length === 1 && selected[0].dataset.format === "battle";
+  }
+  function updatePayNote() {
+    const note = document.getElementById("pay-now-note");
+    if (!note) return;
+    if (battleOnlySelected()) {
+      note.textContent = "Сейчас оплачивается взнос за батлы — 9 000 ₽. Видеоотбор не нужен. Сумма одной оплаты будет уточнена организаторами.";
+      document.querySelectorAll("[data-price-now]").forEach((el) => { el.textContent = "9 000 ₽"; });
+      document.querySelectorAll("[data-price-badge]").forEach((el) => { el.textContent = "Батлы · взнос"; });
+    } else {
+      note.textContent = "Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора. Для «Звёзд» сумма одной оплаты ещё не объявлена.";
+    }
+  }
+  document.getElementById("direction-list")?.addEventListener("change", syncDirections);
 
   const CONFLICT_MSG =
     "Эту категорию нельзя добавить в текущую заявку, потому что для неё меняется состав участников. Подайте отдельную заявку и приложите отдельное видео для видеоотбора.";
@@ -118,9 +168,9 @@
   // Соло + Батл + Тень·Соло — можно вместе. Дуэт только с Тень·Дуэт. Команда только с Тень·Команда.
   function compositionLineOf(it) {
     const fmt = it.dataset.format;
-    if (fmt === "solo" || fmt === "battle") return "solo";
-    if (fmt === "duet") return "duet";
-    if (fmt === "team") return "team";
+    if (fmt === "solo" || fmt === "battle" || fmt === "pole-art" || fmt === "frame-solo" || fmt === "heels-solo") return "solo";
+    if (fmt === "duet" || fmt === "frame-duet" || fmt === "heels-duet") return "duet";
+    if (fmt === "team" || fmt === "frame-team" || fmt === "heels-team") return "team";
     if (fmt === "shadow") {
       const st = radioVal(it, "shadowType");
       if (st === "solo") return "solo";
@@ -186,8 +236,9 @@
       return;
     }
     document.querySelectorAll(".format-conflict").forEach((n) => n.remove());
+    updatePayNote();
   });
-  updateFormatUI();
+  syncDirections();
 
   function setStatus(message, type, scroll = true) {
     statusEl.hidden = false;
@@ -316,6 +367,15 @@
     checkRadioValue("role", p.role);
 
     const cats = Array.isArray(p.categories) ? p.categories : [];
+    const dirs = new Set();
+    cats.forEach((c) => {
+      if (["beginner", "amateur", "semi-professional", "professional", "star", "duet", "team", "battle", "shadow"].includes(c)) dirs.add("exotic");
+      if (String(c).startsWith("pole-art")) dirs.add("pole-art");
+      if (String(c).startsWith("frame-")) dirs.add("frame");
+      if (String(c).startsWith("heels-")) dirs.add("heels");
+    });
+    document.querySelectorAll('input[name="direction"]').forEach((el) => { el.checked = dirs.has(el.value); });
+    syncDirections();
     const soloLevels = Object.keys(SOLO_LEVEL_LABELS);
     formatItems.forEach((it) => {
       const fmt = it.dataset.format;
@@ -333,6 +393,18 @@
           const idea = it.querySelector("#shadow-idea");
           if (idea && p.shadowIdea) idea.value = p.shadowIdea;
         }
+      } else if (LEVEL_RADIO[fmt]) {
+        const chosen = cats.find((c) => {
+          if (fmt === "pole-art") return c.startsWith("pole-art-");
+          if (fmt === "frame-solo") return ["frame-beginner", "frame-pro", "frame-star"].includes(c);
+          if (fmt === "heels-solo") return ["heels-beginner", "heels-pro", "heels-star"].includes(c);
+          if (fmt === "frame-duet") return c.startsWith("frame-duet-");
+          if (fmt === "frame-team") return c.startsWith("frame-team-");
+          if (fmt === "heels-duet") return c.startsWith("heels-duet-");
+          if (fmt === "heels-team") return c.startsWith("heels-team-");
+          return false;
+        });
+        if (chosen) { cb.checked = true; checkRadioValue(LEVEL_RADIO[fmt], chosen); }
       } else if (cats.includes(fmt)) {
         cb.checked = true;
       }
@@ -439,6 +511,9 @@
       return setStatus("Укажите стаж.", "error");
     }
 
+    if (!selectedDirections().length) {
+      return setStatus("Сначала выберите направление.", "error");
+    }
     // Категории: формат → уточнение
     const selectedFormats = getSelectedFormats();
     if (selectedFormats.length === 0) {
@@ -480,6 +555,10 @@
           return setStatus("Для категории «Тень» опишите идею номера.", "error");
         }
         categories.push("shadow");
+      } else if (LEVEL_RADIO[fmt]) {
+        const lvl = radioVal(it, LEVEL_RADIO[fmt]);
+        if (!lvl) return setStatus("Выберите уровень для выбранной категории.", "error");
+        categories.push(lvl);
       } else {
         categories.push(fmt); // duet, team
       }
@@ -488,7 +567,8 @@
     // Принимаем одну или несколько ссылок (по одной на строку)
     const videoLines = videoUrl.split(/\n/).map((l) => l.trim()).filter(Boolean);
     const urlRe = /^https?:\/\/.+/i;
-    if (videoLines.length === 0 || !videoLines.every((l) => urlRe.test(l))) {
+    const onlyBattle = categories.length === 1 && categories[0] === "battle";
+    if (!onlyBattle && (videoLines.length === 0 || !videoLines.every((l) => urlRe.test(l)))) {
       return setStatus("Укажите корректную ссылку на видео (http/https). Каждая ссылка — с новой строки.", "error");
     }
 
@@ -516,6 +596,7 @@
       shadowIdea: shadowIdeaText,
       shadowType,
       battleLevel,
+      age: Boolean(form.age && form.age.checked),
       videoUrl,
       comment: form.comment ? form.comment.value.trim() : "",
       promoCode: appliedPromo,

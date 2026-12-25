@@ -376,3 +376,51 @@ document.addEventListener('click', (event) => {
   link.addEventListener("click", track, true);
   link.addEventListener("auxclick", (e) => { if (e.button === 1) track(); }, true);
 })();
+
+(function initSeasonClock() {
+  const countdownEl = document.querySelector("[data-countdown]");
+  const priceNow = document.querySelector("[data-price-now]");
+  const priceBadge = document.querySelector("[data-price-badge]");
+  if (!countdownEl && !priceNow) return;
+
+  function mskParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Moscow",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).formatToParts(date);
+    const get = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
+    return { year: get("year"), month: get("month"), day: get("day"), hour: get("hour"), minute: get("minute"), second: get("second") };
+  }
+  function stamp(p) {
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  }
+  function feeNow() {
+    const now = stamp(mskParts());
+    if (now < Date.UTC(2027, 0, 8, 9, 0, 0)) return { amount: 1700, badge: "Видеоотбор · 7 января" };
+    if (now < Date.UTC(2027, 1, 1, 9, 0, 0)) return { amount: 2000, badge: "Видеоотбор · 8–31 января" };
+    return { amount: 2500, badge: "Видеоотбор · 1–28 февраля" };
+  }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    const now = stamp(mskParts());
+    const start = Date.UTC(2027, 0, 7, 0, 0, 0);
+    if (countdownEl) {
+      if (now >= start) {
+        countdownEl.textContent = "приём заявок открыт";
+      } else {
+        let left = Math.max(0, Math.floor((start - now) / 1000));
+        const days = Math.floor(left / 86400); left %= 86400;
+        const hours = Math.floor(left / 3600); left %= 3600;
+        const mins = Math.floor(left / 60);
+        const secs = left % 60;
+        countdownEl.textContent = `${days} дн. ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      }
+    }
+    const fee = feeNow();
+    if (priceNow) priceNow.textContent = fee.amount.toLocaleString("ru-RU") + " ₽";
+    if (priceBadge) priceBadge.textContent = fee.badge;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();

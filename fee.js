@@ -66,6 +66,19 @@
           <p class="fee-later-note">Оплата откроется после успешного прохождения видеоотбора.</p>
         </article>`;
     }
+    if (q.feeUnknown) {
+      return `
+        <article class="fee-app" data-app="${esc(q.appId)}">
+          <div class="fee-app-head">
+            <div>
+              <div class="fee-app-name">${esc(q.fullName)}</div>
+              <div class="fee-app-cats">${cats}</div>
+            </div>
+            <span class="fee-badge">Сумма не объявлена</span>
+          </div>
+          <p class="fee-later-note">${esc(q.feeUnknownNote || "Взнос по этой категории ещё не объявлен.")}</p>
+        </article>`;
+    }
     const linesHtml = q.lines.map((l) => `
       <div class="fee-line">
         <span>${esc(l.label)}${l.perPerson ? ` <em>· ${fmt(l.unit)} / чел</em>` : ""}</span>

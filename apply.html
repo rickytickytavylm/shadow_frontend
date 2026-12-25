@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Подать заявку на видеоотбор батлов чемпионата по пилону «ТЕНЬ». Приём заявок на батлы — до 7 ноября 2026 года. Москва, 28 ноября 2026.">
-  <meta name="keywords" content="заявка pole dance, видеоотбор чемпионат по пилону, pole dance соревнования заявка, exotic чемпионат, участие pole dance Москва">
+  <meta name="description" content="Подать заявку на танцевальный чемпионат «ТЕНЬ» 2027. Pole Exotic, Pole Art, Frame Up, High Heels и батлы. Приём заявок с 7 января.">
+  <meta name="keywords" content="заявка чемпионат ТЕНЬ, видеоотбор, pole exotic, pole art, frame up, high heels">
   <meta name="theme-color" content="#0a0a0b">
-  <title>Подать заявку на видеоотбор — чемпионат по пилону «ТЕНЬ» 2026</title>
+  <title>Подать заявку — танцевальный чемпионат «ТЕНЬ» 2027</title>
   <link rel="canonical" href="https://чемпионат-тень.рф/apply.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -19,13 +19,13 @@
   <meta name="apple-mobile-web-app-title" content="ТЕНЬ">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Чемпионат по пилону «ТЕНЬ»">
-  <meta property="og:title" content="Подать заявку — чемпионат по пилону «ТЕНЬ»">
-  <meta property="og:description" content="Видеоотбор батлов чемпионата «ТЕНЬ». Приём заявок — до 7 ноября 2026 года.">
+  <meta property="og:site_name" content="Танцевальный чемпионат «ТЕНЬ»">
+  <meta property="og:title" content="Подать заявку — чемпионат «ТЕНЬ» 2027">
+  <meta property="og:description" content="Приём заявок с 7 января 2027. Pole Exotic, Pole Art, Frame Up, High Heels и батлы.">
   <meta property="og:url" content="https://чемпионат-тень.рф/apply.html">
-  <meta property="og:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero.jpg">
+  <meta property="og:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero-2027.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero.jpg">
+  <meta name="twitter:image" content="https://xn----7sbocmxidei1bb9cwe.xn--p1ai/assets/og-hero-2027.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -61,8 +61,9 @@
     <main>
       <section class="inner-hero">
         <span class="section-kicker">Заявка</span>
-        <h1>Подать заявку на видеоотбор</h1>
-        <p class="page-lead">Приём заявок на батлы — до 7 ноября 2026 года включительно. Разместите видео с вашим танцевальным номером на YouTube, VK, Google/Яндекс Диске или другой площадке и укажите ссылку в форме. Заявка отправляется организаторам сразу после успешной оплаты видеоотбора.</p>
+        <h1>Подать заявку</h1>
+        <p class="page-lead">Приём заявок открывается 7 января 2027. Сначала выберите направление: Pole Exotic, Pole Art, Frame Up или High Heels. Батлы входят в Pole Exotic. Для большинства категорий сначала оплачивается видеоотбор, затем взнос. Для батлов видеоотбора нет — сразу оплачивается взнос. Для категорий «Звёзды» сумма одной оплаты ещё не объявлена, пока сохраняются два шага. После оплаты придёт письмо — проверьте папку «Спам».</p>
+        <p class="page-lead" id="apply-countdown">До начала приёма заявок: <b data-countdown>—</b></p>
       </section>
 
       <div class="apply-layout">
@@ -132,16 +133,22 @@
             </label>
 
             <!-- ── Категории ── -->
-            <div class="form-section-title" style="margin-top: 28px;">Категории</div>
-            <p class="form-section-hint">Приём заявок на соло, дуэт, команду и «Тень» закрыт. Сейчас можно подать только <b>батл</b> — приём до 7 ноября включительно. <a href="index.html#categories" target="_blank" rel="noopener">Описание категорий →</a></p>
-            <p class="form-closed-note" id="format-closed-note">Соло, дуэт, команда и «Тень» больше не принимаются. Если хотите участвовать в батле — выберите «Батл» и уровень.</p>
+            <div class="form-section-title" style="margin-top: 28px;">Направление</div>
+            <p class="form-section-hint">Сначала выберите направление, затем категорию. <a href="index.html#categories" target="_blank" rel="noopener">Описание категорий →</a></p>
+            <div class="radio-row" id="direction-list">
+              <label class="radio-opt"><input type="checkbox" name="direction" value="exotic"> Pole Exotic</label>
+              <label class="radio-opt"><input type="checkbox" name="direction" value="pole-art"> Pole Art</label>
+              <label class="radio-opt"><input type="checkbox" name="direction" value="frame"> Frame Up</label>
+              <label class="radio-opt"><input type="checkbox" name="direction" value="heels"> High Heels</label>
+            </div>
+            <p class="form-section-hint" id="pay-now-note">Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора.</p>
 
             <div class="format-list" id="format-list">
               <!-- Соло -->
-              <div class="format-item format-item--closed" data-format="solo">
+              <div class="format-item" data-format="solo" data-direction="exotic" hidden>
                 <label class="format-head">
-                  <input type="checkbox" class="format-cb" value="solo" disabled>
-                  <span class="format-name">Соло</span>
+                  <input type="checkbox" class="format-cb" value="solo">
+                  <span class="format-name">Pole Exotic · Соло</span>
                   <span class="format-desc">Индивидуальное выступление по уровню</span>
                 </label>
                 <div class="format-body" hidden>
@@ -157,47 +164,47 @@
               </div>
 
               <!-- Дуэт -->
-              <div class="format-item format-item--closed" data-format="duet">
+              <div class="format-item" data-format="duet" data-direction="exotic" hidden>
                 <label class="format-head">
-                  <input type="checkbox" class="format-cb" value="duet" disabled>
-                  <span class="format-name">Дуэт</span>
+                  <input type="checkbox" class="format-cb" value="duet">
+                  <span class="format-name">Pole Exotic · Дуэт</span>
                   <span class="format-desc">Выступление вдвоём</span>
                 </label>
                 <p class="format-note">Объединить с «Тень · Дуэт» можно только при полном совпадении пары. Если меняется хотя бы один участник — отдельная заявка.</p>
               </div>
 
               <!-- Команда -->
-              <div class="format-item format-item--closed" data-format="team">
+              <div class="format-item" data-format="team" data-direction="exotic" hidden>
                 <label class="format-head">
-                  <input type="checkbox" class="format-cb" value="team" disabled>
-                  <span class="format-name">Команда</span>
+                  <input type="checkbox" class="format-cb" value="team">
+                  <span class="format-name">Pole Exotic · Команда</span>
                   <span class="format-desc">Групповое выступление</span>
                 </label>
                 <p class="format-note">Объединить с «Тень · Команда» можно только при полном совпадении состава. Если меняется хотя бы один участник — отдельная заявка.</p>
               </div>
 
               <!-- Батл -->
-              <div class="format-item" data-format="battle">
+              <div class="format-item" data-format="battle" data-direction="exotic" hidden>
                 <label class="format-head">
                   <input type="checkbox" class="format-cb" value="battle">
-                  <span class="format-name">Батл</span>
-                  <span class="format-desc">Импровизационные баттлы</span>
+                  <span class="format-name">Pole Exotic · Батл</span>
+                  <span class="format-desc">Без видеоотбора, сразу взнос</span>
                 </label>
                 <div class="format-body" hidden>
                   <span class="format-sub-label">Уровень батла</span>
                   <div class="level-options level-options--row">
-                    <label class="level-opt"><input type="radio" name="battleLevel" value="amateur"><span class="level-name">Любители</span></label>
-                    <label class="level-opt"><input type="radio" name="battleLevel" value="professional"><span class="level-name">Профи</span></label>
+                    <label class="level-opt"><input type="radio" name="battleLevel" value="amateur"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="battleLevel" value="professional"><span class="level-name">Профессионалы</span></label>
                   </div>
                 </div>
               </div>
 
               <!-- Тень -->
-              <div class="format-item format-item--closed" data-format="shadow">
+              <div class="format-item" data-format="shadow" data-direction="exotic" hidden>
                 <label class="format-head">
-                  <input type="checkbox" class="format-cb" value="shadow" disabled>
-                  <span class="format-name">Тень</span>
-                  <span class="format-desc">Театрально-перформативная категория</span>
+                  <input type="checkbox" class="format-cb" value="shadow">
+                  <span class="format-name">Pole Exotic · Тень</span>
+                  <span class="format-desc">Театрально-перформативная категория · 16+</span>
                 </label>
                 <div class="format-body" hidden>
                   <span class="format-sub-label">Состав</span>
@@ -210,6 +217,99 @@
                     <span>Идея номера <em class="field-opt">(обязательно для «Тень»)</em></span>
                     <textarea name="shadowIdea" id="shadow-idea" rows="3" placeholder="Опишите концепцию номера и почему он подходит для категории «Тень»…"></textarea>
                   </label>
+                </div>
+              </div>
+
+              <div class="format-item" data-format="pole-art" data-direction="pole-art" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="pole-art">
+                  <span class="format-name">Pole Art · Соло</span>
+                  <span class="format-desc">16+ · без обуви</span>
+                </label>
+                <div class="format-body" hidden>
+                  <span class="format-sub-label">Уровень</span>
+                  <div class="level-options">
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-beginner"><span class="level-name">Начинающие</span><span class="level-hint">стаж до 5 лет, педагоги не допускаются</span></label>
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-pro"><span class="level-name">Профессионалы</span><span class="level-hint">педагоги и стаж от 5 лет</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="format-item" data-format="frame-solo" data-direction="frame" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="frame-solo">
+                  <span class="format-name">Frame Up · Соло</span>
+                  <span class="format-desc">Всего 30 мест на начинающих и профессионалов</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options">
+                    <label class="level-opt"><input type="radio" name="frameSoloLevel" value="frame-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="frameSoloLevel" value="frame-pro"><span class="level-name">Профессионалы</span></label>
+                    <label class="level-opt"><input type="radio" name="frameSoloLevel" value="frame-star"><span class="level-name">Звёзды</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="format-item" data-format="frame-duet" data-direction="frame" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="frame-duet">
+                  <span class="format-name">Frame Up · Дуэт</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options level-options--row">
+                    <label class="level-opt"><input type="radio" name="frameDuetLevel" value="frame-duet-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="frameDuetLevel" value="frame-duet-pro"><span class="level-name">Профессионалы</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="format-item" data-format="frame-team" data-direction="frame" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="frame-team">
+                  <span class="format-name">Frame Up · Команда</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options level-options--row">
+                    <label class="level-opt"><input type="radio" name="frameTeamLevel" value="frame-team-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="frameTeamLevel" value="frame-team-pro"><span class="level-name">Профессионалы</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="format-item" data-format="heels-solo" data-direction="heels" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="heels-solo">
+                  <span class="format-name">High Heels · Соло</span>
+                  <span class="format-desc">Всего 30 мест на начинающих и профессионалов</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options">
+                    <label class="level-opt"><input type="radio" name="heelsSoloLevel" value="heels-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="heelsSoloLevel" value="heels-pro"><span class="level-name">Профессионалы</span></label>
+                    <label class="level-opt"><input type="radio" name="heelsSoloLevel" value="heels-star"><span class="level-name">Звёзды</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="format-item" data-format="heels-duet" data-direction="heels" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="heels-duet">
+                  <span class="format-name">High Heels · Дуэт</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options level-options--row">
+                    <label class="level-opt"><input type="radio" name="heelsDuetLevel" value="heels-duet-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="heelsDuetLevel" value="heels-duet-pro"><span class="level-name">Профессионалы</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="format-item" data-format="heels-team" data-direction="heels" hidden>
+                <label class="format-head">
+                  <input type="checkbox" class="format-cb" value="heels-team">
+                  <span class="format-name">High Heels · Команда</span>
+                </label>
+                <div class="format-body" hidden>
+                  <div class="level-options level-options--row">
+                    <label class="level-opt"><input type="radio" name="heelsTeamLevel" value="heels-team-beginner"><span class="level-name">Начинающие</span></label>
+                    <label class="level-opt"><input type="radio" name="heelsTeamLevel" value="heels-team-pro"><span class="level-name">Профессионалы</span></label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -233,7 +333,7 @@
             </div>
             <label>
               <span>Ссылка(и) на видео</span>
-              <textarea name="videoUrl" id="video-url" rows="3" placeholder="https://youtube.com/…&#10;Если видео несколько — каждое с новой строки" required></textarea>
+              <textarea name="videoUrl" id="video-url" rows="3" placeholder="https://youtube.com/…&#10;Если видео несколько — каждое с новой строки. Для батлов можно не указывать."></textarea>
             </label>
             <p class="form-section-hint" style="margin-top: -6px;">Подсказка: убедитесь, что настройки приватности вашего видео на YouTube, Яндекс/Google Диске позволяют просмотр всем, у кого есть ссылка.</p>
             <label>
@@ -245,17 +345,17 @@
             <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="price-plaque price-plaque--mobile">
-              <span class="price-plaque-badge">Видеоотбор · до 07.11 · только батлы</span>
+              <span class="price-plaque-badge" data-price-badge>Видеоотбор · 7 января</span>
               <div class="price-plaque-amount">
-                <span class="price-plaque-new">2 300 ₽</span>
+                <span class="price-plaque-new" data-price-now>1 700 ₽</span>
               </div>
-              <p class="price-plaque-note">Взнос целевой и не возвращается.</p>
+              <p class="price-plaque-note">Взнос целевой и не возвращается. После оплаты проверьте «Спам».</p>
             </div>
 
             <!-- ── Согласия ── -->
             <div class="form-section-title" style="margin-top: 28px;">Согласия</div>
             <div class="checkbox-list">
-              <label><input type="checkbox" name="age" required> Мне есть 18 лет</label>
+              <label><input type="checkbox" name="age" required> Подтверждаю возраст: 18+, либо 16+ если выбраны только «Тень» и/или Pole Art</label>
               <label><input type="checkbox" name="rules" required> Я согласен с <a href="rules.html">положениями и правилами</a> чемпионата</label>
               <label><input type="checkbox" name="privacy" required> Я согласен на <a href="privacy.html">обработку персональных данных</a></label>
               <label><input type="checkbox" name="media" required> Я согласен на фото- и видеосъёмку</label>
@@ -287,13 +387,13 @@
         <aside class="apply-aside">
           <div class="apply-info-card">
             <h2>После отбора</h2>
-            <p>После успешного прохождения видеоотбора откроется оплата взноса за участие в батлах — 9 000 ₽.</p>
+            <p>На регистрации видно, что оплачивается сейчас и какой взнос будет позже. Для батлов сразу оплачивается взнос 9 000 ₽ — сумма одной оплаты будет уточнена. Взнос Pole Art ещё не объявлен.</p>
           </div>
 
           <div class="price-plaque price-plaque--desktop">
-            <span class="price-plaque-badge">Видеоотбор · до 07.11 · только батлы</span>
+            <span class="price-plaque-badge" data-price-badge>Видеоотбор · 7 января</span>
             <div class="price-plaque-amount">
-              <span class="price-plaque-new">2 300 ₽</span>
+              <span class="price-plaque-new" data-price-now>1 700 ₽</span>
             </div>
             <p class="price-plaque-note">Взнос целевой и не возвращается.</p>
           </div>
@@ -305,7 +405,7 @@
           <div class="footer-grid">
             <div class="footer-brand">
               <span class="footer-logo">ЧЕМПИОНАТ <span class="footer-logo-sep">|</span> ТЕНЬ</span>
-              <p>Танцевальный чемпионат по пилону</p>
+              <p>Танцевальный чемпионат</p>
               <div class="footer-socials">
                 <a href="https://telegram.me/teni_champ" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
               </div>
@@ -410,8 +510,8 @@
   </nav>
 
   <script src="config.js?v=20260914e"></script>
-  <script src="script.js?v=20260807a"></script>
-  <script src="apply.js?v=20261004a"></script>
+  <script src="script.js?v=20261225a"></script>
+  <script src="apply.js?v=20261225a"></script>
   <script>
     if (location.hash === "#packages" || /(?:^|[?&])fee=/.test(location.search)) {
       location.replace("pay.html" + location.search + location.hash);
