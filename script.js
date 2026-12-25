@@ -377,6 +377,32 @@ document.addEventListener('click', (event) => {
   link.addEventListener("auxclick", (e) => { if (e.button === 1) track(); }, true);
 })();
 
+(function lockMobileHeroHeight() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const mq = window.matchMedia("(max-width: 720px)");
+  let locked = 0;
+  const apply = (force) => {
+    if (!mq.matches) {
+      hero.style.height = "";
+      hero.style.minHeight = "";
+      hero.style.maxHeight = "";
+      locked = 0;
+      return;
+    }
+    if (!force && locked) return;
+    locked = window.innerHeight;
+    hero.style.height = locked + "px";
+    hero.style.minHeight = locked + "px";
+    hero.style.maxHeight = locked + "px";
+  };
+  apply(true);
+  window.addEventListener("orientationchange", () => {
+    setTimeout(() => apply(true), 280);
+  });
+  mq.addEventListener("change", () => apply(true));
+})();
+
 (function initSeasonClock() {
   const countdownEl = document.querySelector("[data-countdown]");
   const priceNow = document.querySelector("[data-price-now]");
