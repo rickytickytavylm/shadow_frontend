@@ -438,8 +438,11 @@ img {
 
 .hero-subtitle img {
   display: block;
-  width: 100%;
+  /* Запас вокруг букв под свечение не должен менять размер надписи. */
+  width: 104.23%;
+  max-width: none;
   height: auto;
+  margin: -2.12% -2.12% -1.85%;
 }
 
 .hero-lead {
