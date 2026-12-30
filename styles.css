@@ -430,6 +430,18 @@ img {
   filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.42));
 }
 
+.hero-subtitle {
+  width: min(480px, 78%);
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-subtitle img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-lead {
   margin: 22px 0 0;
   font-size: clamp(27px, 4.4vw, 60px);
@@ -4254,6 +4266,10 @@ body.inner-page .header-actions .btn-dark:hover {
     margin-top: 6px;
   }
 
+  .hero-subtitle {
+    width: min(335px, 56%);
+  }
+
   .hero-meta {
     margin-top: 10px;
     font-size: 15px;
@@ -5826,6 +5842,11 @@ body.ai-open .ai-panel {
   .hero h1.hero-title-logo {
     width: min(292px, 86vw);
     margin-top: 16px;
+  }
+
+  .hero-subtitle {
+    width: min(250px, 74vw);
+    margin-top: 4px;
   }
 
   .section h2 {

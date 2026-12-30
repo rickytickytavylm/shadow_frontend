@@ -114,7 +114,14 @@ document.addEventListener('click', (event) => {
     { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
   );
 
-  els.forEach((el) => io.observe(el));
+  els.forEach((el) => {
+    // Первый экран показываем сразу: нижние кнопки иначе попадают в отступ наблюдателя.
+    if (el.parentElement?.classList.contains('hero-content')) {
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-visible')));
+    } else {
+      io.observe(el);
+    }
+  });
 })();
 
 /* ── AI-консультант (визуальная заглушка) ── */
