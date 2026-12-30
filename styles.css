@@ -157,6 +157,20 @@ img {
   color: #1d1d1f;
 }
 
+/* Логотип с первого экрана: буквы берут цвет шапки, свечение остаётся тёплым. */
+.brand:has(.brand-logo) {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.brand-logo {
+  display: block;
+  width: 104px;
+  height: auto;
+  overflow: visible;
+}
+
 .desktop-nav {
   display: flex;
   gap: 26px;
