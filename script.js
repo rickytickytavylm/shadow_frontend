@@ -460,3 +460,49 @@ document.addEventListener('click', (event) => {
   tick();
   setInterval(tick, 1000);
 })();
+
+/* ── Взнос участника: направление → пакет → сумма ── */
+(() => {
+  const root = document.querySelector("[data-fee-dirs]");
+  if (!root) return;
+
+  const closePacks = (panel) => {
+    panel.querySelectorAll(".fee-pack-toggle").forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+      const pack = document.getElementById(btn.getAttribute("aria-controls"));
+      if (pack) pack.hidden = true;
+    });
+  };
+
+  root.querySelectorAll(".fee-dir-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      root.querySelectorAll(".fee-dir-toggle").forEach((other) => {
+        const panel = document.getElementById(other.getAttribute("aria-controls"));
+        other.setAttribute("aria-expanded", "false");
+        if (panel) {
+          panel.hidden = true;
+          closePacks(panel);
+        }
+      });
+      if (!expanded) {
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", "true");
+        if (panel) panel.hidden = false;
+      }
+    });
+  });
+
+  root.querySelectorAll(".fee-pack-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = btn.closest(".fee-dir-panel");
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      if (panel) closePacks(panel);
+      if (!expanded) {
+        const pack = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", "true");
+        if (pack) pack.hidden = false;
+      }
+    });
+  });
+})();

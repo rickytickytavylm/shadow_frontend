@@ -29,25 +29,90 @@
 
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("apply-submit");
-  const useLegalName = document.getElementById("use-legal-name");
-  const stageNameField = document.getElementById("stage-name-field");
-  const stageNameInput = document.getElementById("stage-name");
+  const $ = (id) => document.getElementById(id);
+  const tgNoNick = $("tg-no-nick");
+  const tgNick = $("tg-nick");
+  const tgPhone = $("tg-phone");
+  const tgAsk = $("tg-ask");
+  const hasPron = $("has-pronunciation");
+  const pronInput = $("name-pronunciation");
+  const hasDiploma = $("has-diploma-name");
+  const diplomaInput = $("diploma-name");
 
   const REQUIRED_CHECKBOXES = ["age", "rules", "privacy", "media", "refund", "offer", "health"];
 
-  function updateStageNameUI() {
-    const useLegal = useLegalName?.checked !== false;
-    if (stageNameField) stageNameField.hidden = useLegal;
-    if (stageNameInput) stageNameInput.required = !useLegal;
+  function toggleField(wrapId, input, on) {
+    $(wrapId).hidden = !on;
+    input.required = on;
   }
-  useLegalName?.addEventListener("change", updateStageNameUI);
+  function updateStageNameUI() {
+    toggleField("pronunciation-field", pronInput, hasPron.checked);
+    toggleField("diploma-field", diplomaInput, hasDiploma.checked);
+    $("diploma-hint").hidden = hasDiploma.checked;
+  }
+  [[hasPron, pronInput], [hasDiploma, diplomaInput]].forEach(([cb, input]) => {
+    cb.addEventListener("change", () => {
+      updateStageNameUI();
+      if (cb.checked) input.focus();
+    });
+  });
   updateStageNameUI();
+
+  // ── Telegram: никнейм или телефон ──
+  const digitsOf = (v) => v.replace(/\D/g, "");
+  const stripTgLink = (v) => v.trim().replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i, "");
+  function looksLikePhone(v, minDigits = 7) {
+    const s = stripTgLink(v).replace(/^@+/, "");
+    return /^\+?[\d\s().-]+$/.test(s) && digitsOf(s).length >= minDigits;
+  }
+  function normalizeTg(v) {
+    const s = stripTgLink(v).replace(/^@+/, "").replace(/[/?#].*$/, "");
+    return /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(s) ? "@" + s : "";
+  }
+  function updateTgUI() {
+    const noNick = tgNoNick.checked;
+    toggleField("tg-nick-field", tgNick, !noNick);
+    toggleField("tg-phone-field", tgPhone, noNick);
+    tgAsk.hidden = true;
+  }
+  function movePhoneToTg() {
+    tgPhone.value = stripTgLink(tgNick.value).replace(/^@+/, "").trim();
+    tgNick.value = "";
+    tgNoNick.checked = true;
+    updateTgUI();
+  }
+  tgNoNick.addEventListener("change", () => {
+    if (tgNoNick.checked && looksLikePhone(tgNick.value)) movePhoneToTg();
+    else updateTgUI();
+  });
+  tgNick.addEventListener("input", () => {
+    tgAsk.hidden = !looksLikePhone(tgNick.value, tgAsk.hidden ? 10 : 7);
+  });
+  tgNick.addEventListener("change", () => {
+    if (looksLikePhone(tgNick.value)) tgAsk.hidden = false;
+    else {
+      const nick = normalizeTg(tgNick.value);
+      if (nick) tgNick.value = nick;
+    }
+  });
+  tgAsk.addEventListener("click", (e) => {
+    const answer = e.target.closest("[data-tg-answer]")?.dataset.tgAnswer;
+    if (answer === "no") {
+      movePhoneToTg();
+      tgPhone.focus();
+    } else if (answer === "yes") {
+      tgNick.value = "";
+      tgAsk.hidden = true;
+      tgNick.focus();
+    }
+  });
+  updateTgUI();
 
   // ── Категории: формат → уточнение ──
   const FORMAT_LABELS = {
     solo: "Pole Exotic · Соло", duet: "Pole Exotic · Дуэт", team: "Pole Exotic · Команда",
     battle: "Pole Exotic · Батл", shadow: "Pole Exotic · Тень",
-    "pole-art": "Pole Art", "pole-art-duet": "Pole Art · Дуэт", "frame-solo": "Frame Up · Соло", "frame-duet": "Frame Up · Дуэт",
+    "pole-art": "Pole Art · Соло", "pole-art-duet": "Pole Art · Дуэт", "frame-solo": "Frame Up · Соло", "frame-duet": "Frame Up · Дуэт",
     "frame-team": "Frame Up · Команда", "heels-solo": "High Heels · Соло",
     "heels-duet": "High Heels · Дуэт", "heels-team": "High Heels · Команда",
   };
@@ -98,7 +163,8 @@
         chips.push("Тень" + (st ? " · " + SHADOW_TYPE_LABELS[st] : " · выберите состав"));
       } else if (LEVEL_RADIO[fmt]) {
         const lvl = radioVal(it, LEVEL_RADIO[fmt]);
-        chips.push(FORMAT_LABELS[fmt] + (lvl ? "" : " · выберите уровень"));
+        const lvlName = it.querySelector(`input[name="${LEVEL_RADIO[fmt]}"]:checked + .level-name`)?.textContent;
+        chips.push(FORMAT_LABELS[fmt] + " · " + (lvl && lvlName ? lvlName : "выберите уровень"));
       } else {
         chips.push(FORMAT_LABELS[fmt]);
       }
@@ -158,98 +224,111 @@
     const now = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
     return now <= Date.UTC(2027, 1, 28, 23, 59, 59) ? 4500 : 5000;
   }
+  let videoPrice = null;
   function updatePayNote() {
     const note = document.getElementById("pay-now-note");
     if (!note) return;
+    const amounts = [...document.querySelectorAll("[data-price-now]")];
+    const badges = [...document.querySelectorAll("[data-price-badge]")];
     if (battleOnlySelected()) {
+      if (!videoPrice) videoPrice = [...amounts, ...badges].map((el) => [el, el.textContent]);
       const amount = battleFeeNow();
       note.textContent = `Сейчас оплачивается взнос за батлы — ${amount.toLocaleString("ru-RU")} ₽. Видеоотбор не нужен.`;
-      document.querySelectorAll("[data-price-now]").forEach((el) => { el.textContent = `${amount.toLocaleString("ru-RU")} ₽`; });
-      document.querySelectorAll("[data-price-badge]").forEach((el) => { el.textContent = "Батлы · взнос"; });
+      amounts.forEach((el) => { el.textContent = `${amount.toLocaleString("ru-RU")} ₽`; });
+      badges.forEach((el) => { el.textContent = "Батлы · взнос"; });
     } else {
       note.textContent = "Сейчас оплачивается видеоотбор. Взнос за участие — после прохождения отбора.";
+      if (videoPrice) {
+        videoPrice.forEach(([el, text]) => { el.textContent = text; });
+        videoPrice = null;
+      }
     }
   }
-  document.getElementById("direction-list")?.addEventListener("change", syncDirections);
 
+  // Одна заявка — одна категория.
   const CONFLICT_MSG =
-    "Эту категорию нельзя добавить в текущую заявку, потому что для неё меняется состав участников. Подайте отдельную заявку и приложите отдельное видео для видеоотбора.";
+    "В одной заявке можно выбрать только одну категорию. Для участия в нескольких направлениях или категориях подайте отдельную заявку на каждое.";
 
-  // Линия состава: solo (соло+батл+тень·соло) | duet | team.
-  // Соло + Батл + Тень·Соло — можно вместе. Дуэт только с Тень·Дуэт. Команда только с Тень·Команда.
-  function compositionLineOf(it) {
-    const fmt = it.dataset.format;
-    if (fmt === "solo" || fmt === "battle" || fmt === "pole-art" || fmt === "frame-solo" || fmt === "heels-solo") return "solo";
-    if (fmt === "duet" || fmt === "pole-art-duet" || fmt === "frame-duet" || fmt === "heels-duet") return "duet";
-    if (fmt === "team" || fmt === "frame-team" || fmt === "heels-team") return "team";
-    if (fmt === "shadow") {
-      const st = radioVal(it, "shadowType");
-      if (st === "solo") return "solo";
-      if (st === "duet") return "duet";
-      if (st === "group") return "team";
-      return ""; // состав ещё не выбран
+  function clearConflict() {
+    document.querySelectorAll(".one-cat-note").forEach((n) => n.remove());
+  }
+  function showConflict(anchor, inside, onSwitch) {
+    clearConflict();
+    const note = document.createElement("div");
+    note.className = "one-cat-note";
+    note.setAttribute("role", "alert");
+    const text = document.createElement("p");
+    text.textContent = CONFLICT_MSG;
+    const actions = document.createElement("div");
+    actions.className = "inline-actions";
+    const keep = document.createElement("button");
+    keep.type = "button";
+    keep.textContent = "Оставить как есть";
+    keep.addEventListener("click", clearConflict);
+    const swap = document.createElement("button");
+    swap.type = "button";
+    swap.textContent = "Заменить выбор";
+    swap.addEventListener("click", () => { clearConflict(); onSwitch(); syncDirections(); });
+    actions.append(keep, swap);
+    note.append(text, actions);
+    if (inside) anchor.appendChild(note);
+    else anchor.after(note);
+  }
+
+  const directionList = document.getElementById("direction-list");
+  directionList?.addEventListener("change", (e) => {
+    const cb = e.target;
+    if (cb.checked && selectedDirections().length > 1) {
+      cb.checked = false;
+      showConflict(directionList, false, () => {
+        directionList.querySelectorAll('input[name="direction"]').forEach((el) => { el.checked = el === cb; });
+      });
+      return;
     }
-    return "";
-  }
-
-  function selectedCompositionLines() {
-    const lines = new Set();
-    for (const it of getSelectedFormats()) {
-      const line = compositionLineOf(it);
-      if (line) lines.add(line);
-    }
-    return lines;
-  }
-
-  function hasCompositionConflict() {
-    return selectedCompositionLines().size > 1;
-  }
-
-  function showFormatConflictNear(itemEl) {
-    document.querySelectorAll(".format-conflict").forEach((n) => n.remove());
-    if (!itemEl) return;
-    const note = document.createElement("p");
-    note.className = "format-conflict";
-    note.textContent = CONFLICT_MSG;
-    itemEl.appendChild(note);
-  }
+    clearConflict();
+    syncDirections();
+  });
 
   document.getElementById("format-list")?.addEventListener("click", (e) => {
     const itemEl = e.target?.closest?.(".format-item--closed");
     if (!itemEl) return;
     e.preventDefault();
-    showFormatConflictNear(itemEl);
-    const note = itemEl.querySelector(".format-conflict");
-    if (note) note.textContent = CLOSED_MSG;
+    document.querySelectorAll(".format-conflict").forEach((n) => n.remove());
+    const note = document.createElement("p");
+    note.className = "format-conflict";
+    note.textContent = CLOSED_MSG;
+    itemEl.appendChild(note);
   });
 
   document.getElementById("format-list")?.addEventListener("change", (e) => {
     const itemEl = e.target?.closest?.(".format-item");
     const cb = itemEl?.querySelector?.(".format-cb");
-    if (itemEl && CLOSED_FORMATS.has(itemEl.dataset.format) && e.target?.classList?.contains("format-cb")) {
-      if (cb) cb.checked = false;
-      showFormatConflictNear(itemEl);
-      const note = itemEl.querySelector(".format-conflict");
-      if (note) note.textContent = CLOSED_MSG;
+    if (itemEl && CLOSED_FORMATS.has(itemEl.dataset.format) && e.target === cb) {
+      cb.checked = false;
       updateFormatUI();
       return;
     }
+    if (e.target === cb && cb.checked && getSelectedFormats().length > 1) {
+      cb.checked = false;
+      updateFormatUI();
+      showConflict(itemEl, true, () => {
+        formatItems.forEach((it) => { const c = it.querySelector(".format-cb"); if (c) c.checked = c === cb; });
+      });
+      return;
+    }
+    clearConflict();
     updateFormatUI();
-    if (hasCompositionConflict()) {
-      // Откатываем именно то, что только что включили/переключили.
-      if (e.target?.classList?.contains("format-cb") && cb) {
-        cb.checked = false;
-      } else if (e.target?.name === "shadowType") {
-        e.target.checked = false;
-      }
-      updateFormatUI();
-      showFormatConflictNear(itemEl);
-      return;
-    }
-    document.querySelectorAll(".format-conflict").forEach((n) => n.remove());
     updatePayNote();
   });
   syncDirections();
+
+  function resetForm() {
+    form.reset();
+    clearConflict();
+    updateStageNameUI();
+    updateTgUI();
+    syncDirections();
+  }
 
   function setStatus(message, type, scroll = true) {
     statusEl.hidden = false;
@@ -364,11 +443,17 @@
     setInputValue("firstName", p.firstName);
     setInputValue("lastName", p.lastName);
     setInputValue("stageName", p.stageName);
-    if (useLegalName) useLegalName.checked = p.useLegalName !== false;
+    hasPron.checked = Boolean(p.namePronunciation);
+    setInputValue("namePronunciation", p.namePronunciation || "");
+    hasDiploma.checked = Boolean(p.diplomaName && p.diplomaName !== p.stageName);
+    setInputValue("diplomaName", hasDiploma.checked ? p.diplomaName : "");
     updateStageNameUI();
     setInputValue("email", p.email);
     setInputValue("phone", p.phone);
-    setInputValue("telegram", p.telegram);
+    tgNoNick.checked = Boolean(p.telegramNoNick) || looksLikePhone(p.telegram || "");
+    tgNick.value = tgNoNick.checked ? "" : (p.telegram || "");
+    tgPhone.value = tgNoNick.checked ? (p.telegram || "") : "";
+    updateTgUI();
     setInputValue("instagram", p.instagram);
     setInputValue("city", p.city);
     setInputValue("experience", p.experience);
@@ -377,7 +462,7 @@
     setInputValue("comment", p.comment);
     checkRadioValue("role", p.role);
 
-    const cats = Array.isArray(p.categories) ? p.categories : [];
+    const cats = Array.isArray(p.categories) ? p.categories.slice(0, 1) : [];
     const dirs = new Set();
     cats.forEach((c) => {
       if (["beginner", "amateur", "semi-professional", "professional", "star", "duet", "team", "battle", "shadow"].includes(c)) dirs.add("exotic");
@@ -425,6 +510,7 @@
       if (form.elements[name]) form.elements[name].checked = true;
     });
     updateFormatUI();
+    updatePayNote();
   }
 
   // Возврат с ЮKassa.
@@ -459,9 +545,7 @@
 
     // 3) Оплата подтверждена — очищаем форму и показываем зелёную плашку.
     clearPending();
-    form.reset();
-    updateStageNameUI();
-    updateFormatUI();
+    resetForm();
     setStatus(PAID_OK_MSG, "success");
     resetSubmitBtn();
   }
@@ -487,11 +571,13 @@
     const firstName = form.firstName.value.trim();
     const lastName = form.lastName.value.trim();
     const fullName = `${firstName} ${lastName}`.trim();
-    const useLegal = form.useLegalName.checked;
-    const stageName = useLegal ? fullName : form.stageName.value.trim();
+    const stageName = form.stageName.value.trim();
+    const namePronunciation = hasPron.checked ? pronInput.value.trim() : "";
+    const diplomaName = hasDiploma.checked ? diplomaInput.value.trim() : stageName;
     const email = form.email.value.trim();
     const phone = form.phone.value.trim();
-    const telegram = form.telegram.value.trim();
+    const telegramNoNick = tgNoNick.checked;
+    const telegram = telegramNoNick ? tgPhone.value.trim() : normalizeTg(tgNick.value);
     const instagram = form.instagram.value.trim();
     const city = form.city.value.trim();
     const videoUrl = form.videoUrl.value.trim();
@@ -499,11 +585,18 @@
     if (!firstName || !lastName || !email || !phone) {
       return setStatus("Заполните отдельно имя, фамилию, email и телефон.", "error");
     }
-    if (!stageName) {
-      return setStatus("Укажите имя или псевдоним для представления и диплома.", "error");
-    }
-    if (!telegram) {
-      return setStatus("Укажите Telegram.", "error");
+    if (telegramNoNick) {
+      const n = digitsOf(telegram).length;
+      if (!/^\+?[\d\s().-]+$/.test(telegram) || n < 10 || n > 15) {
+        return setStatus("Укажите корректный номер телефона для Telegram.", "error");
+      }
+    } else if (!telegram) {
+      if (looksLikePhone(tgNick.value)) {
+        tgAsk.hidden = false;
+        tgAsk.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      return setStatus("Укажите никнейм в Telegram в формате @username. Если никнейма нет, отметьте «У меня нет никнейма в Telegram».", "error");
     }
     if (!instagram) {
       return setStatus("Укажите Instagram.", "error");
@@ -511,6 +604,10 @@
     if (!city) {
       return setStatus("Укажите город.", "error");
     }
+
+    if (!stageName) return setStatus("Укажите, как вас представить на сцене.", "error");
+    if (hasPron.checked && !namePronunciation) return setStatus("Укажите правильное произношение имени.", "error");
+    if (!diplomaName) return setStatus("Укажите имя для диплома.", "error");
 
     // Роль и стаж
     const roleEl = form.querySelector('input[name="role"]:checked');
@@ -528,12 +625,12 @@
     // Категории: формат → уточнение
     const selectedFormats = getSelectedFormats();
     if (selectedFormats.length === 0) {
-      return setStatus("Выберите хотя бы один формат участия.", "error");
+      return setStatus("Выберите категорию участия.", "error");
     }
     if (selectedFormats.some((it) => CLOSED_FORMATS.has(it.dataset.format))) {
       return setStatus(CLOSED_MSG, "error");
     }
-    if (hasCompositionConflict()) {
+    if (selectedFormats.length > 1) {
       return setStatus(CONFLICT_MSG, "error");
     }
     // Тень без выбранного состава — нельзя
@@ -593,10 +690,13 @@
       firstName,
       lastName,
       stageName,
-      useLegalName: useLegal,
+      useLegalName: false,
+      namePronunciation,
+      diplomaName,
       email,
       phone,
       telegram,
+      telegramNoNick,
       instagram,
       city,
       role: roleEl.value,
@@ -620,9 +720,7 @@
 
     // Бэкенд не подключён — режим заглушки.
     if (!API_BASE) {
-      form.reset();
-      updateStageNameUI();
-      updateFormatUI();
+      resetForm();
       return setStatus("Спасибо! Заявка принята — мы скоро свяжемся с вами.", "success");
     }
 
@@ -637,6 +735,7 @@
     let createData = null;
     let paymentsDisabled = false;
     let freeAccepted = false;
+    let invalidMsg = "";
 
     for (let attempt = 0; attempt < 4; attempt++) {
       try {
@@ -659,6 +758,10 @@
         }
         // 5xx — сервер, вероятно, «просыпается»: подождём и повторим.
         if (res.status >= 500 && attempt < 3) { await sleep(1500); continue; }
+        if (res.status === 422 && Array.isArray(data.details) && data.details.length) {
+          const msg = String(data.details[0]).replace(/^[A-Za-z]+:\s*/, "");
+          invalidMsg = msg.charAt(0).toUpperCase() + msg.slice(1);
+        }
         break;
       } catch {
         if (attempt < 3) { await sleep(1500); continue; }
@@ -668,9 +771,7 @@
     // Бесплатная подача по промокоду — оплата не нужна, заявка принята.
     if (freeAccepted) {
       clearPending();
-      form.reset();
-      updateStageNameUI();
-      updateFormatUI();
+      resetForm();
       appliedPromo = "";
       clearPromoStatus();
       setStatus(
@@ -686,9 +787,7 @@
     if (paymentsDisabled) {
       const appRes = await submitApplication(payload, "");
       if (appRes.ok) {
-        form.reset();
-        updateStageNameUI();
-        updateFormatUI();
+        resetForm();
         setStatus("Заявка отправлена! Мы свяжемся с вами по видеоотбору.", "success");
       } else {
         setStatus("Не удалось отправить заявку. Попробуйте позже.", "error");
@@ -699,6 +798,7 @@
 
     if (!createData) {
       resetSubmitBtn();
+      if (invalidMsg) return setStatus(invalidMsg, "error");
       return setStatus("Не удалось перейти к оплате. Проверьте интернет и нажмите «Оплатить» ещё раз.", "error");
     }
 

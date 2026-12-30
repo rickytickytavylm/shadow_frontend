@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261006a">
+  <link rel="stylesheet" href="styles.css?v=20261230a">
+  <link rel="stylesheet" href="apply.css?v=20261230a">
 </head>
 <body class="inner-page">
   <div class="page-shell">
@@ -62,7 +63,7 @@
       <section class="inner-hero">
         <span class="section-kicker">Заявка</span>
         <h1>Подать заявку</h1>
-        <p class="page-lead">Приём заявок открывается 7 января 2027. Сначала выберите направление: Pole Exotic, Pole Art, Frame Up или High Heels. Батлы входят в Pole Exotic. Для большинства категорий сначала оплачивается видеоотбор, затем взнос. Для батлов видеоотбора нет — сразу оплачивается взнос. После оплаты придёт письмо — проверьте папку «Спам».</p>
+        <p class="page-lead">Приём заявок открывается 7 января 2027. Сначала выберите направление: Pole Exotic, Pole Art, Frame Up или High Heels. Батлы входят в Pole Exotic. В одной заявке — одна категория. Для большинства категорий сначала оплачивается видеоотбор, затем взнос. Для батлов видеоотбора нет — сразу оплачивается взнос. После оплаты придёт письмо — проверьте папку «Спам».</p>
         <p class="page-lead" id="apply-countdown">До начала приёма заявок: <b data-countdown>—</b></p>
       </section>
 
@@ -88,10 +89,33 @@
               <span>Телефон</span>
               <input type="tel" name="phone" placeholder="+7 900 000-00-00" required>
             </label>
-            <label>
-              <span>Telegram</span>
-              <input type="text" name="telegram" placeholder="@username" required>
-            </label>
+            <div class="tg-box">
+              <label class="stage-name-toggle">
+                <input type="checkbox" name="telegramNoNick" id="tg-no-nick">
+                <span>У меня нет никнейма в Telegram</span>
+              </label>
+              <div class="tg-field" id="tg-nick-field">
+                <label>
+                  <span>Telegram</span>
+                  <input type="text" name="telegram" id="tg-nick" placeholder="@username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="tg-nick-hint" required>
+                </label>
+                <p class="field-hint" id="tg-nick-hint">Укажите ваш никнейм в Telegram. Номер телефона укажите только в том случае, если у вас нет никнейма.</p>
+                <div class="tg-ask" id="tg-ask" role="alert" hidden>
+                  <p>Похоже, вы указали номер телефона. У вас есть никнейм в Telegram?</p>
+                  <div class="inline-actions">
+                    <button type="button" data-tg-answer="yes">Да, есть</button>
+                    <button type="button" data-tg-answer="no">Нет никнейма</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tg-field" id="tg-phone-field" hidden>
+                <label>
+                  <span>Телефон для Telegram</span>
+                  <input type="tel" name="telegramPhone" id="tg-phone" placeholder="+7" aria-describedby="tg-phone-hint">
+                </label>
+                <p class="field-hint" id="tg-phone-hint">Укажите номер телефона, если у вас нет никнейма.</p>
+              </div>
+            </div>
             <label>
               <span>Instagram</span>
               <input type="text" name="instagram" placeholder="@username или ссылка" required>
@@ -103,15 +127,32 @@
 
             <div class="stage-name-box">
               <div class="form-section-title">Имя для представления</div>
-              <p class="form-section-hint">Так вас представят среди финалистов и укажут в дипломе.</p>
+              <label>
+                <span>Как вас представить на сцене?</span>
+                <input type="text" name="stageName" id="stage-name" placeholder="Имя или сценический псевдоним" maxlength="120" required>
+              </label>
               <label class="stage-name-toggle">
-                <input type="checkbox" name="useLegalName" id="use-legal-name" checked>
-                <span>Использовать указанные имя и фамилию</span>
+                <input type="checkbox" name="hasPronunciation" id="has-pronunciation">
+                <span>Есть особенности произношения имени</span>
               </label>
-              <label id="stage-name-field" hidden>
-                <span>Имя или псевдоним для представления и диплома</span>
-                <input type="text" name="stageName" id="stage-name" placeholder="Как вас представить">
+              <div class="stage-extra" id="pronunciation-field" hidden>
+                <label>
+                  <span>Правильное произношение</span>
+                  <input type="text" name="namePronunciation" id="name-pronunciation" placeholder="Например, Кира ТьюдОр" maxlength="160" aria-describedby="pronunciation-hint">
+                </label>
+                <p class="field-hint" id="pronunciation-hint">Укажите правильное произношение имени, выделив ударную гласную заглавной буквой.</p>
+              </div>
+              <label class="stage-name-toggle">
+                <input type="checkbox" name="hasDiplomaName" id="has-diploma-name">
+                <span>Имя для диплома отличается</span>
               </label>
+              <div class="stage-extra" id="diploma-field" hidden>
+                <label>
+                  <span>Укажите ваше имя для диплома</span>
+                  <input type="text" name="diplomaName" id="diploma-name" maxlength="120">
+                </label>
+              </div>
+              <p class="field-hint" id="diploma-hint">По умолчанию на дипломе будет ваше сценическое имя.</p>
             </div>
 
             <!-- ── О себе ── -->
@@ -134,7 +175,7 @@
 
             <!-- ── Категории ── -->
             <div class="form-section-title" style="margin-top: 28px;">Направление</div>
-            <p class="form-section-hint">Сначала выберите направление, затем категорию. <a href="index.html#categories" target="_blank" rel="noopener">Описание категорий →</a></p>
+            <p class="form-section-hint">Сначала выберите направление, затем одну категорию. Для участия в нескольких категориях подайте отдельную заявку на каждую. <a href="index.html#categories" target="_blank" rel="noopener">Описание категорий →</a></p>
             <div class="radio-row" id="direction-list">
               <label class="radio-opt"><input type="checkbox" name="direction" value="exotic"> Pole Exotic</label>
               <label class="radio-opt"><input type="checkbox" name="direction" value="pole-art"> Pole Art</label>
@@ -170,7 +211,6 @@
                   <span class="format-name">Pole Exotic · Дуэт</span>
                   <span class="format-desc">Выступление вдвоём</span>
                 </label>
-                <p class="format-note">Объединить с «Тень · Дуэт» можно только при полном совпадении пары. Если меняется хотя бы один участник — отдельная заявка.</p>
               </div>
 
               <!-- Команда -->
@@ -180,7 +220,6 @@
                   <span class="format-name">Pole Exotic · Команда</span>
                   <span class="format-desc">Групповое выступление</span>
                 </label>
-                <p class="format-note">Объединить с «Тень · Команда» можно только при полном совпадении состава. Если меняется хотя бы один участник — отдельная заявка.</p>
               </div>
 
               <!-- Батл -->
@@ -229,9 +268,9 @@
                 <div class="format-body" hidden>
                   <span class="format-sub-label">Уровень</span>
                   <div class="level-options">
-                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-beginner"><span class="level-name">Начинающие</span><span class="level-hint">стаж до 5 лет, педагоги не допускаются</span></label>
-                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-semi"><span class="level-name">Полупрофессионалы</span></label>
-                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-pro"><span class="level-name">Профессионалы</span><span class="level-hint">педагоги и стаж от 5 лет</span></label>
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-beginner"><span class="level-name">Начинающие</span><span class="level-hint">стаж до 3 лет</span></label>
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-semi"><span class="level-name">Полупрофессионалы</span><span class="level-hint">стаж 3–5 лет или педагог до 1 года</span></label>
+                    <label class="level-opt"><input type="radio" name="poleArtLevel" value="pole-art-pro"><span class="level-name">Профессионалы</span><span class="level-hint">стаж более 5 лет или педагог от 1 года</span></label>
                   </div>
                 </div>
               </div>
@@ -364,7 +403,7 @@
             <!-- ── Согласия ── -->
             <div class="form-section-title" style="margin-top: 28px;">Согласия</div>
             <div class="checkbox-list">
-              <label><input type="checkbox" name="age" required> Подтверждаю возраст: 18+, либо 16+ если выбраны только «Тень» и/или Pole Art</label>
+              <label><input type="checkbox" name="age" required> Подтверждаю возраст: 18+, либо 16+ если выбрана «Тень» или Pole Art</label>
               <label><input type="checkbox" name="rules" required> Я согласен с <a href="rules.html">положениями и правилами</a> чемпионата</label>
               <label><input type="checkbox" name="privacy" required> Я согласен на <a href="privacy.html">обработку персональных данных</a></label>
               <label><input type="checkbox" name="media" required> Я согласен на фото- и видеосъёмку</label>
@@ -519,8 +558,8 @@
   </nav>
 
   <script src="config.js?v=20260914e"></script>
-  <script src="script.js?v=20261225h"></script>
-  <script src="apply.js?v=20261225h"></script>
+  <script src="script.js?v=20261230a"></script>
+  <script src="apply.js?v=20261230a"></script>
   <script>
     if (location.hash === "#packages" || /(?:^|[?&])fee=/.test(location.search)) {
       location.replace("pay.html" + location.search + location.hash);
