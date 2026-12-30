@@ -330,7 +330,7 @@ img {
   height: 100svh;
   min-height: 600px;
   margin: 0;
-  padding-bottom: 56px;
+  padding-bottom: 5vh;
   overflow: hidden;
   border-radius: 0;
   box-shadow: none;
@@ -348,7 +348,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center top;
 }
 
 .hero-vignette {
@@ -356,7 +356,7 @@ img {
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 34%, rgba(0, 0, 0, 0.55) 68%, rgba(0, 0, 0, 0.9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0.85) 100%),
     radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 48%, rgba(0, 0, 0, 0.28) 100%);
 }
 
@@ -414,8 +414,8 @@ img {
 }
 
 .hero h1.hero-title-logo {
-  margin: 14px 0 0;
-  width: min(620px, 100%);
+  margin: 0.6vh 0 0;
+  width: min(56vh, 620px, 100%);
   line-height: 0;
   font-size: 0;
   letter-spacing: 0;
@@ -431,7 +431,7 @@ img {
 }
 
 .hero-subtitle {
-  width: min(480px, 78%);
+  width: min(43.5vh, 480px, 78%);
   margin: 0;
   line-height: 0;
 }
@@ -457,16 +457,16 @@ img {
   max-width: 720px;
   margin: 18px 0 0;
   color: rgba(255, 255, 255, 0.78);
-  font-size: clamp(15px, 1.6vw, 20px);
+  font-size: clamp(14px, 2vh, 20px);
   line-height: 1.45;
 }
 
 .hero-meta--styles {
-  margin-top: 22px;
+  margin-top: 2vh;
 }
 
 .hero-meta--place {
-  margin-top: 8px;
+  margin-top: 0.5vh;
 }
 
 .hero-meta span {
@@ -481,7 +481,7 @@ img {
   display: flex;
   gap: 12px;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 2.6vh;
 }
 
 /* ── Editorial sections ── */
@@ -4262,17 +4262,17 @@ body.inner-page .header-actions .btn-dark:hover {
   }
 
   .hero h1.hero-title-logo {
-    width: min(430px, 72%);
-    margin-top: 6px;
+    width: min(50vh, 72%);
+    margin-top: 4px;
   }
 
   .hero-subtitle {
-    width: min(335px, 56%);
+    width: min(39vh, 56%);
   }
 
   .hero-meta {
-    margin-top: 10px;
-    font-size: 15px;
+    margin-top: 4px;
+    font-size: 14px;
   }
 
   .hero-meta--styles {
@@ -4689,14 +4689,14 @@ body.inner-page .header-actions .btn-dark:hover {
   }
 
   .hero-media img {
-    object-position: center 12%;
+    object-position: center top;
     transform: none;
     transition: none;
   }
 
   .hero-vignette {
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.72) 70%, rgba(0, 0, 0, 0.96) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0.95) 100%),
       radial-gradient(circle at 50% 32%, transparent 0%, rgba(0, 0, 0, 0.08) 58%, rgba(0, 0, 0, 0.42) 100%);
   }
 
